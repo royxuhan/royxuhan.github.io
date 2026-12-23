@@ -4,23 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roy Xu</title>
-  <meta name="description" content="Drawings and paintings by Roy Xu, in graphite, charcoal, ink, watercolor, colored pencil, and oil.">
-  <meta name="theme-color" content="#0a0a0c">
+  <meta name="description" content="Roy Xu is a software engineer in San Francisco. Drawings and paintings in graphite, charcoal, ink, watercolor, colored pencil, and oil.">
+  <meta name="theme-color" content="#f3f6f6">
   <link rel="canonical" href="https://royxuhan.github.io/">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Roy Xu">
-  <meta property="og:description" content="Drawings and paintings by Roy Xu, in graphite, charcoal, ink, watercolor, colored pencil, and oil.">
+  <meta property="og:description" content="Roy Xu is a software engineer in San Francisco. Drawings and paintings in graphite, charcoal, ink, watercolor, colored pencil, and oil.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://royxuhan.github.io/">
   <meta property="og:image" content="https://royxuhan.github.io/assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Roy Xu in front of the sea, with the photo turning into watercolor at its edges">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Roy Xu">
-  <meta name="twitter:description" content="Drawings and paintings by Roy Xu, in graphite, charcoal, ink, watercolor, colored pencil, and oil.">
+  <meta name="twitter:description" content="Roy Xu is a software engineer in San Francisco. Drawings and paintings in graphite, charcoal, ink, watercolor, colored pencil, and oil.">
   <meta name="twitter:image" content="https://royxuhan.github.io/assets/img/og.jpg">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -29,6 +30,19 @@
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Roy Xu",
+    "url": "https://royxuhan.github.io/",
+    "image": "https://royxuhan.github.io/assets/img/profile.jpg",
+    "jobTitle": "Software Engineer",
+    "alumniOf": "Carnegie Mellon University",
+    "sameAs": ["https://www.linkedin.com/in/royxu1029/", "https://github.com/royxuhan", "https://instagram.com/royhxu"]
+  }
+  </script>
+
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -36,27 +50,20 @@
   <!-- ambient background -->
   <div class="bg" aria-hidden="true">
     <div class="bg__tint"></div>
-    <div class="bg__glows">
-      <div class="bg__glow bg__glow--1"></div>
-      <div class="bg__glow bg__glow--2"></div>
-    </div>
     <div class="bg__grain"></div>
   </div>
-
-  <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
 
   <a class="skip" href="#work">Skip to gallery</a>
 
   <!-- nav -->
   <header class="nav" id="nav">
     <a class="nav__brand" href="#top">
-      <span class="nav__mark" aria-hidden="true">RX</span>
-      <span class="nav__name">Roy Xu</span>
+      Roy Xu
     </a>
     <nav class="nav__links" aria-label="Primary">
-      <a href="#work"><span class="roll" data-text="Work">Work</span></a>
-      <a href="#about"><span class="roll" data-text="About">About</span></a>
-      <a href="#contact"><span class="roll" data-text="Contact">Contact</span></a>
+      <a href="#about">About</a>
+      <a href="#work">Gallery</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -65,45 +72,33 @@
     <section class="hero" id="hero">
       <canvas class="hero__ink" aria-hidden="true"></canvas>
       <div class="hero__inner">
-        <p class="hero__kicker">San Francisco</p>
         <h1 class="hero__name" data-weave>Roy&nbsp;Xu</h1>
-        <p class="hero__line">A home for the drawings and paintings I make away from the keyboard.</p>
+        <p class="hero__line">Software engineer in San Francisco. This is a home for the drawings and paintings I make away from the keyboard.</p>
       </div>
       <div class="hero__foot">
-        <span class="hero__meta"><span class="hero__count">15</span> works on paper · 2015–2017</span>
-        <a class="hero__scroll" href="#about" aria-label="Scroll to about">
-          <span class="hero__scroll-text">Scroll</span>
-          <span class="hero__scroll-line"></span>
-        </a>
-        <span class="hero__hint" aria-hidden="true"><span class="hero__hint-dot"></span><span class="hero__hint-text">Move to paint</span></span>
+        <a class="hero__meta" href="#work">15 works on paper, 2015–2017</a>
+        <span class="hero__hint" aria-hidden="true"><span class="hero__hint-text">Move to paint</span></span>
       </div>
     </section>
 
     <!-- about -->
     <section class="about" id="about">
-      <div class="about__grid">
-        <div class="about__photo reveal">
-          <div class="about__frame">
-            <img src="assets/img/profile-480.webp" srcset="assets/img/profile-480.webp 480w, assets/img/profile-960.webp 960w" sizes="(max-width: 860px) 340px, 420px" alt="Portrait of Roy Xu" width="975" height="1000" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="about__text">
-          <p class="label reveal">About</p>
-          <h2 class="about__title reveal">Hi, I’m Roy.</h2>
-          <p class="reveal">I’m a software engineer in San Francisco. I studied at Carnegie Mellon and have spent my career building things for the web.</p>
-          <p class="reveal">Drawing came a long time before any of that. I mostly work in graphite, charcoal, ink, and watercolor, with the occasional detour into colored pencil and oil, usually with no plan and no one in mind. The pieces here are a few I held onto.</p>
-          <p class="reveal about__aside">The rest of the time I’m probably on a basketball court, or watching something science fiction.</p>
-        </div>
+      <div class="about__text">
+        <h2 class="about__title">Hi, I’m Roy.</h2>
+        <p>I studied at Carnegie Mellon and have spent my career building things for the web.</p>
+        <p>Drawing came a long time before any of that. I mostly work in graphite, charcoal, ink, and watercolor, with the occasional detour into colored pencil and oil, usually with no plan and no one in mind. The pieces here are a few I held onto.</p>
+        <p>The rest of the time I’m probably on a basketball court, or watching something science fiction.</p>
+      </div>
+      <div class="about__photo reveal">
+        <img src="assets/img/portrait-1100.webp" srcset="assets/img/portrait-1100.webp 1100w, assets/img/portrait-2224.webp 2224w" sizes="(max-width: 860px) 190vw, 1300px" alt="Roy smiling in front of a turquoise sea, wearing a black T-shirt and a backpack with rust-red straps. The sea and sky turn into watercolor at the edges." width="2224" height="1024" loading="lazy" decoding="async">
       </div>
     </section>
-
 
     <!-- gallery -->
     <section class="work" id="work">
       <div class="work__head">
-        <p class="label reveal">Works on paper</p>
-        <h2 class="work__title reveal" data-weave>The Gallery</h2>
-        <div class="work__tools reveal">
+        <h2 class="work__title" data-weave>The Gallery</h2>
+        <div class="work__tools">
         <div class="filters" role="group" aria-label="Filter by medium">
           <button class="filters__btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="filters__btn" type="button" data-filter="graphite" aria-pressed="false">Graphite</button>
@@ -120,7 +115,7 @@
           </button>
           <button class="views__btn" type="button" data-view="index" aria-pressed="false">
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 3.5h13M1.5 8h13M1.5 12.5h13"/></svg>
-            <span>Index</span>
+            <span>List</span>
           </button>
         </div>
         </div>
@@ -134,7 +129,7 @@
                   <img src="assets/img/art/web/1-1200.webp" srcset="assets/img/art/web/1-400.webp 400w, assets/img/art/web/1-640.webp 640w, assets/img/art/web/1-1200.webp 1200w, assets/img/art/web/1-full.webp 2600w" sizes="(max-width: 1280px) 90vw, 1180px" alt="Graphite drawing of a busy city street with pedestrians crossing among European-style buildings" width="2600" height="913" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">01</span><span class="art__t">The Crossing</span><span class="art__m">Graphite on paper</span><span class="art__y">2017</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">The Crossing</span><span class="art__m">Graphite on paper</span><span class="art__y">2017</span></figcaption>
             </figure>
           </li>
 
@@ -145,7 +140,7 @@
                   <img src="assets/img/art/web/2-640.webp" srcset="assets/img/art/web/2-400.webp 400w, assets/img/art/web/2-640.webp 640w, assets/img/art/web/2-1200.webp 1200w, assets/img/art/web/2-full.webp 1872w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Charcoal portrait of an older woman with weathered features and long hair" width="1872" height="2376" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">02</span><span class="art__t">Elder</span><span class="art__m">Charcoal on paper</span><span class="art__y">2017</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Elder</span><span class="art__m">Charcoal on paper</span><span class="art__y">2017</span></figcaption>
             </figure>
           </li>
 
@@ -156,7 +151,7 @@
                   <img src="assets/img/art/web/3-640.webp" srcset="assets/img/art/web/3-400.webp 400w, assets/img/art/web/3-640.webp 640w, assets/img/art/web/3-1200.webp 1200w, assets/img/art/web/3-full.webp 1771w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Vibrant still-life painting of roses, fruit, and a glass of wine on a bright tablecloth" width="1771" height="2600" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">03</span><span class="art__t">Roses &amp; Fruit</span><span class="art__m">Oil on paper</span><span class="art__y">2017</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Roses &amp; Fruit</span><span class="art__m">Oil on paper</span><span class="art__y">2017</span></figcaption>
             </figure>
           </li>
 
@@ -167,7 +162,7 @@
                   <img src="assets/img/art/web/7-640.webp" srcset="assets/img/art/web/7-400.webp 400w, assets/img/art/web/7-640.webp 640w, assets/img/art/web/7-1200.webp 1200w, assets/img/art/web/7-full.webp 2600w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Colored-pencil drawing of a loaded pizza with one slice pulled away" width="2600" height="1865" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">04</span><span class="art__t">Slice</span><span class="art__m">Colored pencil on paper</span><span class="art__y">2016</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Slice</span><span class="art__m">Colored pencil on paper</span><span class="art__y">2016</span></figcaption>
             </figure>
           </li>
 
@@ -178,7 +173,7 @@
                   <img src="assets/img/art/web/6-640.webp" srcset="assets/img/art/web/6-400.webp 400w, assets/img/art/web/6-640.webp 640w, assets/img/art/web/6-1200.webp 1200w, assets/img/art/web/6-full.webp 2600w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Detailed graphite drawing of a club sandwich on a plate" width="2600" height="1826" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">05</span><span class="art__t">Club Sandwich</span><span class="art__m">Graphite on paper</span><span class="art__y">2016</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Club Sandwich</span><span class="art__m">Graphite on paper</span><span class="art__y">2016</span></figcaption>
             </figure>
           </li>
 
@@ -189,7 +184,7 @@
                   <img src="assets/img/art/web/10-640.webp" srcset="assets/img/art/web/10-400.webp 400w, assets/img/art/web/10-640.webp 640w, assets/img/art/web/10-1200.webp 1200w, assets/img/art/web/10-full.webp 1762w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Ink drawing of a person's silhouette filled with bare branches" width="1762" height="2600" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">06</span><span class="art__t">Rooted</span><span class="art__m">Ink on paper</span><span class="art__y">2016</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Rooted</span><span class="art__m">Ink on paper</span><span class="art__y">2016</span></figcaption>
             </figure>
           </li>
 
@@ -200,7 +195,7 @@
                   <img src="assets/img/art/web/13-640.webp" srcset="assets/img/art/web/13-400.webp 400w, assets/img/art/web/13-640.webp 640w, assets/img/art/web/13-1200.webp 1200w, assets/img/art/web/13-full.webp 2399w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Watercolor portrait with a bruised violet eye and warm skin tones" width="2399" height="2600" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">07</span><span class="art__t">Violet</span><span class="art__m">Watercolor on paper</span><span class="art__y">2016</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Violet</span><span class="art__m">Watercolor on paper</span><span class="art__y">2016</span></figcaption>
             </figure>
           </li>
 
@@ -211,7 +206,7 @@
                   <img src="assets/img/art/web/12-640.webp" srcset="assets/img/art/web/12-400.webp 400w, assets/img/art/web/12-640.webp 640w, assets/img/art/web/12-1200.webp 1200w, assets/img/art/web/12-full.webp 2065w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Expressive watercolor face with dripping blue, purple, and yellow pigment" width="2065" height="2600" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">08</span><span class="art__t">Dissolve</span><span class="art__m">Watercolor on paper</span><span class="art__y">2015</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Dissolve</span><span class="art__m">Watercolor on paper</span><span class="art__y">2015</span></figcaption>
             </figure>
           </li>
 
@@ -222,7 +217,7 @@
                   <img src="assets/img/art/web/5-640.webp" srcset="assets/img/art/web/5-400.webp 400w, assets/img/art/web/5-640.webp 640w, assets/img/art/web/5-1200.webp 1200w, assets/img/art/web/5-full.webp 2178w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Graphite drawing of a figure gazing upward against a backdrop of city towers" width="2178" height="2600" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">09</span><span class="art__t">Skyward</span><span class="art__m">Graphite on paper</span><span class="art__y">2017</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Skyward</span><span class="art__m">Graphite on paper</span><span class="art__y">2017</span></figcaption>
             </figure>
           </li>
 
@@ -233,7 +228,7 @@
                   <img src="assets/img/art/web/4-640.webp" srcset="assets/img/art/web/4-400.webp 400w, assets/img/art/web/4-640.webp 640w, assets/img/art/web/4-1200.webp 1200w, assets/img/art/web/4-full.webp 1837w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Graphite still life of a ceramic teapot resting on draped cloth" width="1837" height="2600" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">10</span><span class="art__t">Teapot</span><span class="art__m">Graphite on paper</span><span class="art__y">2016</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Teapot</span><span class="art__m">Graphite on paper</span><span class="art__y">2016</span></figcaption>
             </figure>
           </li>
 
@@ -244,7 +239,7 @@
                   <img src="assets/img/art/web/14-640.webp" srcset="assets/img/art/web/14-400.webp 400w, assets/img/art/web/14-640.webp 640w, assets/img/art/web/14-1200.webp 1200w, assets/img/art/web/14-full.webp 2290w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Watercolor portrait of a face with red lips and a hand raised to the mouth" width="2290" height="2600" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">11</span><span class="art__t">Rouge</span><span class="art__m">Watercolor on paper</span><span class="art__y">2015</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Rouge</span><span class="art__m">Watercolor on paper</span><span class="art__y">2015</span></figcaption>
             </figure>
           </li>
 
@@ -255,7 +250,7 @@
                   <img src="assets/img/art/web/8-640.webp" srcset="assets/img/art/web/8-400.webp 400w, assets/img/art/web/8-640.webp 640w, assets/img/art/web/8-full.webp 842w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Colorful abstract collage with a cubist face, a joker card, and geometric shapes" width="842" height="1018" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">12</span><span class="art__t">Wildcard</span><span class="art__m">Colored pencil &amp; ink on paper</span><span class="art__y">2015</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Wildcard</span><span class="art__m">Colored pencil &amp; ink on paper</span><span class="art__y">2015</span></figcaption>
             </figure>
           </li>
 
@@ -266,7 +261,7 @@
                   <img src="assets/img/art/web/9-640.webp" srcset="assets/img/art/web/9-400.webp 400w, assets/img/art/web/9-640.webp 640w, assets/img/art/web/9-1200.webp 1200w, assets/img/art/web/9-full.webp 1838w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Ink drawing of a tree whose branches form the shape of a bird in flight" width="1838" height="2600" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">13</span><span class="art__t">Migration</span><span class="art__m">Ink on paper</span><span class="art__y">2016</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Migration</span><span class="art__m">Ink on paper</span><span class="art__y">2016</span></figcaption>
             </figure>
           </li>
 
@@ -277,7 +272,7 @@
                   <img src="assets/img/art/web/11-640.webp" srcset="assets/img/art/web/11-400.webp 400w, assets/img/art/web/11-640.webp 640w, assets/img/art/web/11-full.webp 729w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Abstract ink drawing of intersecting lines, dots, and radiating bursts" width="729" height="530" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">14</span><span class="art__t">Field Lines</span><span class="art__m">Ink on paper</span><span class="art__y">2015</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Field Lines</span><span class="art__m">Ink on paper</span><span class="art__y">2015</span></figcaption>
             </figure>
           </li>
 
@@ -288,7 +283,7 @@
                   <img src="assets/img/art/web/15-640.webp" srcset="assets/img/art/web/15-400.webp 400w, assets/img/art/web/15-640.webp 640w, assets/img/art/web/15-1200.webp 1200w, assets/img/art/web/15-full.webp 1978w" sizes="(max-width: 620px) 90vw, (max-width: 1280px) 45vw, 570px" alt="Watercolor face with violet tears streaming from both eyes" width="1978" height="2600" loading="lazy" decoding="async">
                 </span>
               </button>
-              <figcaption class="art__cap"><span class="art__i">15</span><span class="art__t">Mourning</span><span class="art__m">Watercolor on paper</span><span class="art__y">2015</span></figcaption>
+              <figcaption class="art__cap"><span class="art__t">Mourning</span><span class="art__m">Watercolor on paper</span><span class="art__y">2015</span></figcaption>
             </figure>
           </li>
       </ol>
@@ -301,9 +296,8 @@
 
     <!-- contact -->
     <section class="contact" id="contact">
-      <p class="label reveal">Contact</p>
-      <h2 class="contact__title reveal">Say hello.</h2>
-      <div class="contact__email-row reveal">
+      <h2 class="contact__title">Say hello.</h2>
+      <div class="contact__email-row">
         <a class="contact__email" href="mailto:royxuhan@gmail.com">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
           <span>royxuhan@gmail.com</span>
@@ -313,7 +307,7 @@
           <svg class="ico ico--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
         </button>
       </div>
-      <ul class="contact__socials reveal">
+      <ul class="contact__socials">
         <li><a href="https://www.linkedin.com/in/royxu1029/" target="_blank" rel="noopener noreferrer">
           <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
           <span>LinkedIn</span></a></li>
@@ -330,7 +324,7 @@
 
   <footer class="foot">
     <span>© <span id="year">2026</span> Roy Xu</span>
-    <a class="foot__top" href="#top"><span class="roll" data-text="Back to top ↑">Back to top ↑</span></a>
+    <a class="foot__top" href="#top">Back to top</a>
   </footer>
 
   <!-- lightbox -->
@@ -340,7 +334,7 @@
       <div class="lb__frame"><img class="lb__img" alt="" draggable="false"></div>
     </div>
     <div class="lb__bar">
-      <p class="lb__cap"><span class="lb__i"></span><span class="lb__t"></span><span class="lb__m"></span><span class="lb__y"></span></p>
+      <p class="lb__cap"><span class="lb__t"></span><span class="lb__m"></span><span class="lb__y"></span></p>
       <p class="lb__meta"><span class="lb__count"></span><span class="lb__hint"></span></p>
     </div>
     <button class="lb__close" type="button" aria-label="Close viewer">
@@ -353,10 +347,6 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
     </button>
   </div>
-
-  <!-- custom cursor -->
-  <div class="cursor-ring" aria-hidden="true"><span class="cursor-label">View</span></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
 
   <script src="assets/js/main.js" defer></script>
 </body>
