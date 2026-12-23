@@ -1,5 +1,5 @@
 // Builds web-ready WebP variants of every master in assets/img/art/full/
-// (plus the profile photo) and prints each piece's size and ambient tone
+// and prints each piece's size and ambient tone
 // for use in index.html.
 //
 //   npm i --no-save sharp && node tools/build-images.mjs
@@ -43,9 +43,3 @@ for (const file of files) {
   const { data } = await sharp(src).resize(48, 48, { fit: "fill" }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   console.log(`${id}\t${width}x${height}\t${tone(data)}`);
 }
-
-const profile = path.join(root, "assets/img/profile.jpg");
-for (const w of [480, 960]) {
-  await sharp(profile).resize({ width: w }).webp({ quality: QUALITY }).toFile(path.join(root, `assets/img/profile-${w}.webp`));
-}
-console.log("profile\tdone");

@@ -44,8 +44,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(showPage);
   setTimeout(showPage, 700);
 
-  /* ---- scroll progress + nav show/hide + hero fade ---- */
-  var bar = $(".progress__bar");
+  /* ---- nav show/hide + hero fade ---- */
   var nav = document.getElementById("nav");
   var heroInner = $(".hero__inner");
   var heroInk = $(".hero__ink");
@@ -55,8 +54,6 @@
 
   function onScroll() {
     var y = window.scrollY;
-    var docH = root.scrollHeight - window.innerHeight;
-    if (bar) bar.style.transform = "scaleX(" + (docH > 0 ? y / docH : 0) + ")";
     if (nav) {
       nav.classList.toggle("scrolled", y > 24);
       if (y > 560 && y > lastY + 6) nav.classList.add("hide");
@@ -101,14 +98,12 @@
   var navLinks = $$(".nav__links a");
   var spyHref = { about: "#about", work: "#work", contact: "#contact" };
   if ("IntersectionObserver" in window && navLinks.length) {
+    var inBand = {};
     var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          navLinks.forEach(function (a) {
-            a.classList.toggle("active", a.getAttribute("href") === spyHref[en.target.id]);
-          });
-        }
-      });
+      entries.forEach(function (en) { inBand[en.target.id] = en.isIntersecting; });
+      // two sections can share the band, so the later one wins until it leaves
+      var on = Object.keys(spyHref).filter(function (id) { return inBand[id]; }).pop();
+      navLinks.forEach(function (a) { a.classList.toggle("active", !!on && a.getAttribute("href") === spyHref[on]); });
     }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
     Object.keys(spyHref).forEach(function (id) {
       var s = document.getElementById(id);
@@ -116,25 +111,8 @@
     });
   }
 
-  /* ---- background glow parallax (moves the wrapper; the glows keep drifting) ---- */
-  var glows = $(".bg__glows");
-  if (!reduce && glows && finePointer) {
-    var gpx = 0, gpy = 0, gtx = 0, gty = 0, grafing = false;
-    var gloop = function () {
-      gtx += (gpx - gtx) * 0.05; gty += (gpy - gty) * 0.05;
-      glows.style.transform = "translate3d(" + (gtx * 40) + "px," + (gty * 40) + "px,0)";
-      if (Math.abs(gpx - gtx) > 0.001 || Math.abs(gpy - gty) > 0.001) requestAnimationFrame(gloop);
-      else grafing = false;
-    };
-    window.addEventListener("mousemove", function (e) {
-      gpx = e.clientX / window.innerWidth - 0.5;
-      gpy = e.clientY / window.innerHeight - 0.5;
-      if (!grafing) { grafing = true; requestAnimationFrame(gloop); }
-    }, { passive: true });
-  }
-
-  /* ---- ambient tone: the page light takes on the colour of the piece in view ---- */
-  var DEFAULT_TONE = "#c98a6a";
+  /* ---- ambient tone: the paper takes a faint tint from the piece in view ---- */
+  var DEFAULT_TONE = "#7fb0c4";
   function glowTone(hex) {
     var n = parseInt(hex.slice(1), 16);
     var r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
@@ -211,7 +189,7 @@
     "  vec4 n = texture(prev, src + vec2(texel.x, 0.0)) + texture(prev, src - vec2(texel.x, 0.0))",
     "         + texture(prev, src + vec2(0.0, texel.y)) + texture(prev, src - vec2(0.0, texel.y));",
     "  c = mix(c, n * 0.25, 0.12 * dt);",
-    "  c = max(c * pow(0.9955, dt) - floorCut, 0.0);",
+    "  c = max(c * pow(0.9975, dt) - floorCut, 0.0);",
     "  for (int i = 0; i < 8; i++) {",
     "    if (i >= count) break;",
     "    float d = segDist(uv * asp, seg[i].xy * asp, seg[i].zw * asp);",
@@ -223,29 +201,36 @@
     "}"
   ].join("\n");
 
+  // pigment absorbs light (Beer-Lambert), so washes deepen and mix as they overlap on the paper
   var SHOW = [
     "#version 300 es",
     "precision highp float;",
     "in vec2 uv; out vec4 o;",
     "uniform sampler2D ink;",
     "uniform vec2 texel;",
-    "uniform float time;",
     "uniform vec3 c1, c2, c3;",
     "float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }",
+    "float noise(vec2 p) {",
+    "  vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);",
+    "  return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);",
+    "}",
     "void main() {",
     "  vec3 p = texture(ink, uv).rgb;",
     "  vec3 gx = texture(ink, uv + vec2(texel.x, 0.0)).rgb - texture(ink, uv - vec2(texel.x, 0.0)).rgb;",
     "  vec3 gy = texture(ink, uv + vec2(0.0, texel.y)).rgb - texture(ink, uv - vec2(0.0, texel.y)).rgb;",
     "  float edge = length(gx) + length(gy);",
     "  float d = p.r + p.g + p.b;",
-    "  vec3 col = 1.0 - exp(-(c1 * p.r + c2 * p.g + c3 * p.b) * 1.6);",
-    // pigment pools at the rim of each wash, like watercolour drying on paper
-    "  col *= 0.85 + clamp(edge * 4.0, 0.0, 0.8);",
-    "  col = min(col, vec3(0.95));",
-    "  float grain = hash(floor(gl_FragCoord.xy) + fract(time) * 91.0) - 0.5;",
-    "  col += grain * 0.05 * smoothstep(0.0, 0.25, d);",
-    "  float a = clamp(d * 0.5, 0.0, 0.7);",
-    "  o = vec4(col * 0.92, a * 0.45);",
+    // the wash stops at a wet edge instead of fading out like smoke
+    "  float body = smoothstep(0.035, 0.11, d);",
+    // heavy pigment saturates, so text over it stays readable
+    "  p *= 0.8 * (1.0 - exp(-d * 1.5)) / max(d, 1e-4);",
+    // pigment pools at the rim and settles into the tooth of the paper
+    "  float tooth = noise(gl_FragCoord.xy * 0.42) * 0.6 + noise(gl_FragCoord.xy * 0.13) * 0.4;",
+    "  p *= body * (0.8 + clamp(edge * 3.0, 0.0, 0.55)) * (0.78 + 0.44 * tooth);",
+    "  p += vec3(0.05, 0.05, 0.05) * body * (1.0 - smoothstep(0.08, 0.2, d)) * (p / max(p.r + p.g + p.b, 1e-4));",
+    "  vec3 light = exp(-(c1 * p.r + c2 * p.g + c3 * p.b));",
+    "  float a = 1.0 - min(light.r, min(light.g, light.b));",
+    "  o = vec4(light - (1.0 - a), a);",
     "}"
   ].join("\n");
 
@@ -342,7 +327,7 @@
         var dx = (x - ptr.x) * aspect, dy = y - ptr.y, dist = Math.sqrt(dx * dx + dy * dy);
         if (dist > 0.0008) {
           var t = (now() - start) / 1000;
-          stroke(ptr.x, ptr.y, x, y, clamp(dist * 9, 0.05, 0.5), clamp(0.022 + dist * 0.35, 0.022, 0.06), t * 0.18);
+          stroke(ptr.x, ptr.y, x, y, clamp(dist * 9, 0.05, 0.5), clamp(0.022 + dist * 0.35, 0.022, 0.06), t * 0.45);
           painted += dist;
           if (hint && painted > 0.8) hint.classList.add("is-done");
         }
@@ -434,10 +419,10 @@
       gl.bindTexture(gl.TEXTURE_2D, tex[cur].t);
       gl.uniform1i(show.u.ink, 0);
       gl.uniform2f(show.u.texel, 1 / simW, 1 / simH);
-      gl.uniform1f(show.u.time, t);
-      gl.uniform3f(show.u.c1, 0.86, 0.46, 0.3);
-      gl.uniform3f(show.u.c2, 0.9, 0.72, 0.46);
-      gl.uniform3f(show.u.c3, 0.32, 0.42, 0.95);
+      // absorption of each pigment: sea, sky, and the rust of the backpack straps
+      gl.uniform3f(show.u.c1, 2.3, 0.62, 0.86);
+      gl.uniform3f(show.u.c2, 1.2, 0.62, 0.24);
+      gl.uniform3f(show.u.c3, 0.34, 1.35, 1.9);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       if (running) raf = requestAnimationFrame(frame);
@@ -534,7 +519,7 @@
       var pos = [], y0 = 0, band = [];
       // pieces between full-width ones form a balanced band of columns.
       // With two columns, search every left/right split for the one whose bottoms land closest,
-      // without letting a piece sit noticeably higher than the one numbered before it
+      // without letting a piece sit noticeably higher than the one listed before it
       function split(items) {
         var m = items.length, best = null, bestScore = Infinity, pick = [];
         if (m > 20) return null;
@@ -648,55 +633,6 @@
     });
   })();
 
-  /* ---- custom cursor ---- */
-  var cursorEnabled = finePointer && !reduce;
-  var ring = $(".cursor-ring");
-  var dot = $(".cursor-dot");
-  if (cursorEnabled && ring && dot) {
-    document.body.classList.add("has-cursor");
-    ring.style.opacity = dot.style.opacity = "0"; // hidden until first move
-    var mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my, crafing = false, shown = false;
-    var cloop = function () {
-      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-      ring.style.transform = "translate(" + rx + "px," + ry + "px)";
-      if (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) requestAnimationFrame(cloop);
-      else crafing = false;
-    };
-    window.addEventListener("mousemove", function (e) {
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = "translate(" + mx + "px," + my + "px)";
-      if (!shown) { shown = true; ring.style.opacity = dot.style.opacity = ""; }
-      if (!crafing) { crafing = true; requestAnimationFrame(cloop); }
-    }, { passive: true });
-    document.addEventListener("mouseleave", function () { ring.style.opacity = dot.style.opacity = "0"; });
-    document.addEventListener("mouseenter", function () { ring.style.opacity = dot.style.opacity = ""; });
-
-    document.addEventListener("mouseover", function (e) {
-      var art = e.target.closest && e.target.closest(".art__open");
-      var link = e.target.closest && e.target.closest("a, button");
-      if (art) { ring.classList.add("is-hover", "show-label"); }
-      else if (link) { ring.classList.add("is-hover"); ring.classList.remove("show-label"); }
-    });
-    document.addEventListener("mouseout", function (e) {
-      var art = e.target.closest && e.target.closest(".art__open");
-      var link = e.target.closest && e.target.closest("a, button");
-      if (art || link) { ring.classList.remove("is-hover", "show-label"); }
-    });
-  }
-
-  /* ---- magnetic links ---- */
-  if (finePointer && !reduce) {
-    $$(".nav__links a, .hero__scroll").forEach(function (el) {
-      el.addEventListener("mousemove", function (e) {
-        var r = el.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2);
-        var dy = e.clientY - (r.top + r.height / 2);
-        el.style.transform = "translate(" + (dx * 0.28) + "px," + (dy * 0.28) + "px)";
-      });
-      el.addEventListener("mouseleave", function () { el.style.transform = ""; });
-    });
-  }
-
   /* ---- copy email to clipboard ---- */
   var copyBtn = $(".contact__copy");
   if (copyBtn) {
@@ -728,7 +664,7 @@
   var lbImg = $(".lb__img", lb);
   var lbAmb = $(".lb__ambient", lb);
   var lbBar = $(".lb__bar", lb);
-  var lbI = $(".lb__i", lb), lbT = $(".lb__t", lb), lbM = $(".lb__m", lb), lbY = $(".lb__y", lb);
+  var lbT = $(".lb__t", lb), lbM = $(".lb__m", lb), lbY = $(".lb__y", lb);
   var lbCount = $(".lb__count", lb), lbHint = $(".lb__hint", lb);
   var btnClose = $(".lb__close", lb), btnPrev = $(".lb__nav--prev", lb), btnNext = $(".lb__nav--next", lb);
   var allFigures = $$("[data-full]");
@@ -736,7 +672,7 @@
   var Z = { s: 1, x: 0, y: 0 };
   var backdropEls = [nav, document.getElementById("top"), $(".foot")];
   var HINT_IDLE = finePointer ? "Click or scroll to zoom" : "Tap or pinch to zoom";
-  var HINT_ZOOM = finePointer ? "Drag to look around · click to reset" : "Drag to look around · tap to reset";
+  var HINT_ZOOM = finePointer ? "Drag to look around, click to reset" : "Drag to look around, tap to reset";
 
   function entry(fig) {
     var img = $("img", fig);
@@ -744,7 +680,7 @@
     return {
       fig: fig, img: img, full: fig.getAttribute("data-full"), tone: fig.getAttribute("data-tone"),
       w: +img.getAttribute("width"), h: +img.getAttribute("height"),
-      num: txt(".art__i"), title: txt(".art__t"), medium: txt(".art__m"), year: txt(".art__y"),
+      title: txt(".art__t"), medium: txt(".art__m"), year: txt(".art__y"),
       alt: img.getAttribute("alt") || ""
     };
   }
@@ -844,10 +780,10 @@
     (full.decode ? full.decode() : Promise.resolve()).then(function () {
       if (my === token) lbImg.src = e.full;
     }).catch(function () {});
-    lbI.textContent = e.num; lbT.textContent = e.title; lbM.textContent = e.medium; lbY.textContent = e.year;
+    lbT.textContent = e.title; lbM.textContent = e.medium; lbY.textContent = e.year;
     if (lbOpen) {
       history.replaceState({ lb: true }, "", "#" + slugOf(e.title));
-      document.title = e.title + " · " + baseTitle;
+      document.title = e.title + " by " + baseTitle;
     }
     lbCount.textContent = (i + 1) + " / " + list.length;
     lbAmb.classList.add("is-swapping");
@@ -879,7 +815,6 @@
     lb.setAttribute("aria-hidden", "false");
     scrollbarComp(true);
     setBackgroundInert(true);
-    if (cursorEnabled) { document.body.classList.remove("has-cursor"); }
     render(i);
     if (!reduce && fly && lbFrame.animate) {
       lbFrame.animate([{ transform: rectT(source, box) }, { transform: frameT(box) }], { duration: 720, easing: EASE });
@@ -909,7 +844,6 @@
     }
     scrollbarComp(false);
     setBackgroundInert(false);
-    if (cursorEnabled) { document.body.classList.add("has-cursor"); }
     if (lastFocused && lastFocused.focus) lastFocused.focus({ preventScroll: true });
     if (reduce || !lbFrame.animate) { done(); return; }
     var anim;
@@ -1087,7 +1021,7 @@
       timg.src = e.full.replace("-full.webp", "-400.webp");
       thumb.appendChild(timg);
       btn.appendChild(thumb);
-      [["index__n", e.num], ["index__t", e.title], ["index__m", e.medium], ["index__y", e.year]].forEach(function (p) {
+      [["index__t", e.title], ["index__m", e.medium], ["index__y", e.year]].forEach(function (p) {
         var s = document.createElement("span");
         s.className = p[0]; s.textContent = p[1];
         btn.appendChild(s);
@@ -1186,25 +1120,6 @@
     }
     viewBtns.forEach(function (b) {
       b.addEventListener("click", function () { setView(b.getAttribute("data-view")); });
-    });
-  })();
-
-  /* ---- "Say hello." holds a slow light; on desktop it follows the cursor ---- */
-  (function contactLight() {
-    var sec = $(".contact"), title = sec && $(".contact__title", sec);
-    if (!title || reduce || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver(function (ents) { sec.classList.toggle("is-live", ents[0].isIntersecting); }).observe(sec);
-    if (!finePointer) return;
-    title.addEventListener("pointermove", function (e) {
-      var r = title.getBoundingClientRect();
-      title.classList.add("is-tracking");
-      title.style.setProperty("--lx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
-      title.style.setProperty("--ly", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
-    });
-    title.addEventListener("pointerleave", function () {
-      title.classList.remove("is-tracking");
-      title.style.removeProperty("--lx");
-      title.style.removeProperty("--ly");
     });
   })();
 })();
