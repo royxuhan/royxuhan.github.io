@@ -45,8 +45,9 @@ tools/
 ## Years
 
 Each caption's year lives in `<span class="art__y">2016</span>` and shows in
-both the gallery and the lightbox. Leave it empty to hide it. If the range
-changes, update the "2015–2017" in the hero too.
+both the gallery and the lightbox. Leave it empty to hide it.
+
+When you add or remove a piece, update the "See all 15 pieces" link in the hero.
 
 ## Changing the portrait
 
