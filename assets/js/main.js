@@ -626,7 +626,7 @@
         layout();
         grid.dispatchEvent(new CustomEvent("filterchange"));
         var shown = gridItems.filter(matches).length;
-        if (status) status.textContent = "Showing " + shown + (shown === 1 ? " work" : " works") + (filter === "all" ? "" : " in " + b.textContent.trim().toLowerCase());
+        if (status) status.textContent = "Showing " + shown + (shown === 1 ? " piece" : " pieces") + (filter === "all" ? "" : " in " + b.textContent.trim().toLowerCase());
         var head = $(".work__head");
         if (head && head.getBoundingClientRect().top < -40) head.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       });
@@ -672,7 +672,7 @@
   var Z = { s: 1, x: 0, y: 0 };
   var backdropEls = [nav, document.getElementById("top"), $(".foot")];
   var HINT_IDLE = finePointer ? "Click or scroll to zoom" : "Tap or pinch to zoom";
-  var HINT_ZOOM = finePointer ? "Drag to look around, click to reset" : "Drag to look around, tap to reset";
+  var HINT_ZOOM = finePointer ? "Drag to move around, click to zoom out" : "Drag to move around, tap to zoom out";
 
   function entry(fig) {
     var img = $("img", fig);
